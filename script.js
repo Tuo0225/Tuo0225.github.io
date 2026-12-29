@@ -90,4 +90,78 @@
     });
     viewer.addEventListener('click', function (e) { if (e.target === viewer) viewer.close(); });
   }
+
+  /* 截圖輪播：捲動吸附 + 按鈕、圓點、鍵盤、觸控滑動 */
+  all('[data-carousel]').forEach(function (car) {
+    var track = car.querySelector('.carousel-track');
+    var slides = Array.prototype.slice.call(track.children);
+    var dotsBox = car.querySelector('.carousel-dots');
+    var prev = car.querySelector('[data-dir="-1"]'), next = car.querySelector('[data-dir="1"]');
+    var status = car.querySelector('.carousel-status');
+    var caption = document.createElement('p');
+    caption.className = 'carousel-caption';
+    car.querySelector('.carousel-bar').appendChild(caption);
+    var index = 0;
+    var dots = slides.map(function (sl, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'carousel-dot';
+      b.setAttribute('aria-label', '第 ' + (i + 1) + ' 張，共 ' + slides.length + ' 張');
+      b.addEventListener('click', function () { go(i); });
+      dotsBox.appendChild(b);
+      return b;
+    });
+    function update(i) {
+      index = i;
+      dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+      status.textContent = (i + 1) + ' / ' + slides.length;
+      var cap = slides[i].querySelector('.carousel-cap');
+      caption.textContent = cap ? cap.textContent : '';
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      update(i);
+    }
+    prev.addEventListener('click', function () { go(index - 1); });
+    next.addEventListener('click', function () { go(index + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); go(0); }
+      else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+    });
+    var ticking = false;
+    track.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var w = track.clientWidth || 1;
+        var i = Math.round(track.scrollLeft / w);
+        if (i !== index && i >= 0 && i < slides.length) update(i);
+      });
+    }, { passive: true });
+    update(0);
+  });
+
+  /* 頭貼：預設隱藏，按下才載入並展開 */
+  var portrait = $('[data-portrait]');
+  if (portrait) {
+    var pBtn = portrait.querySelector('.portrait-btn');
+    var pLabel = portrait.querySelector('.portrait-label');
+    var pImg = portrait.querySelector('img');
+    var pFrame = portrait.querySelector('.portrait-frame');
+    pFrame.setAttribute('aria-hidden', 'true');
+    pBtn.addEventListener('click', function () {
+      var open = !portrait.classList.contains('open');
+      if (open && !pImg.getAttribute('src')) pImg.src = pImg.getAttribute('data-src');
+      portrait.classList.toggle('open', open);
+      pBtn.setAttribute('aria-expanded', String(open));
+      pFrame.setAttribute('aria-hidden', String(!open));
+      pLabel.textContent = open ? '隱藏照片' : '查看照片';
+    });
+  }
 })();
