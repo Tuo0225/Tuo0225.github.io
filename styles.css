@@ -393,3 +393,45 @@ html:not(.js) .theme-btn { display: none; }
 @media print {
   .portrait, .carousel-bar { display: none !important; }
 }
+
+/* RWD 修正 */
+.carousel-dots { flex-wrap: nowrap; }
+.carousel-dot { flex: none; }
+@media (max-width: 719px) {
+  /* 原本控制列不換行，圓點被壓成 0 寬並直向堆疊 */
+  .carousel-bar { flex-wrap: wrap; row-gap: .1rem; padding: .35rem .5rem .5rem; }
+  .carousel-dots { flex: 1 1 auto; justify-content: center; }
+  .carousel-btn { width: 2.75rem; height: 2.75rem; }
+  .carousel-dot { width: 1.75rem; height: 2.75rem; }
+  .carousel-caption { flex-basis: 100%; padding: 0 .5rem; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* 兩欄案例卡片較窄，說明文字改放到控制列下方，避免被擠成直排 */
+  .card .carousel-bar { flex-wrap: wrap; }
+  .card .carousel-dots { flex: 1 1 auto; }
+  .card .carousel-caption { flex: 1 1 100%; order: 5; margin: .1rem 0 .25rem; text-align: center; }
+}
+@media (max-width: 640px) {
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+  .figures dd { font-size: clamp(2.5rem, 12vw, 3.25rem); }
+  .figures dt { font-size: .95rem; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .strengths { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+  .tagline { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+}
+@media (max-width: 900px) {
+  .hero-links .link, .foot a, .brand { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .portrait-btn { min-height: 2.75rem; }
+}
+@media (max-width: 480px) {
+  .hero { padding-top: 3rem; padding-bottom: 3.5rem; }
+  .sec { padding: 3.5rem 0; }
+  .statement strong { font-size: clamp(1.875rem, 8.6vw, 2.25rem); }
+  .bars li { grid-template-columns: 4.25rem 1fr 2.5rem; gap: .6rem; }
+  .timeline li li { grid-template-columns: 3.5rem 1fr; gap: .6rem; }
+}
+@media (min-width: 720px) and (max-width: 1024px) {
+  .carousel-dot { width: 2rem; height: 2.75rem; }
+  .carousel-btn { width: 2.75rem; height: 2.75rem; }
+}
