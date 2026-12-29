@@ -1,0 +1,10 @@
+# Tuo Yu
+
+> Product & Solution Manager，JGB Smart Property。我用 AI Agent 做產品，從釐清需求一路做到上線、帶客戶用起來。
+
+需求還模糊的時候，我會先寫成可以直接開工的規格，請客戶確認過再動手，少做白工。開發、測試和教學文件，也用自動化流程加快。
+
+## 連結
+
+- [純文字版履歷](https://tuo0225.github.io/resume.md)：自主打造、精選案例、思考方式、經歷與專業能力
+- [網站首頁](https://tuo0225.github.io/)：同樣內容，另附產品截圖

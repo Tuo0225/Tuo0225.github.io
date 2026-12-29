@@ -146,22 +146,4 @@
     }, { passive: true });
     update(0);
   });
-
-  /* 頭貼：預設隱藏，按下才載入並展開 */
-  var portrait = $('[data-portrait]');
-  if (portrait) {
-    var pBtn = portrait.querySelector('.portrait-btn');
-    var pLabel = portrait.querySelector('.portrait-label');
-    var pImg = portrait.querySelector('img');
-    var pFrame = portrait.querySelector('.portrait-frame');
-    pFrame.setAttribute('aria-hidden', 'true');
-    pBtn.addEventListener('click', function () {
-      var open = !portrait.classList.contains('open');
-      if (open && !pImg.getAttribute('src')) pImg.src = pImg.getAttribute('data-src');
-      portrait.classList.toggle('open', open);
-      pBtn.setAttribute('aria-expanded', String(open));
-      pFrame.setAttribute('aria-hidden', String(!open));
-      pLabel.textContent = open ? '隱藏照片' : '查看照片';
-    });
-  }
 })();
